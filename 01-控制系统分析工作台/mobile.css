@@ -1,0 +1,266 @@
+/* Mobile-first layout for mobile.html (loaded after styles.css). */
+
+html { scroll-behavior: smooth; }
+
+body.mobile-page {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  background-attachment: scroll;
+}
+
+body.mobile-page .app {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 8px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "main"
+    "left"
+    "info";
+  gap: 10px;
+}
+
+body.mobile-page #plotSection,
+body.mobile-page #inputSection,
+body.mobile-page #infoSection {
+  scroll-margin-top: 78px;
+}
+
+/* --------------------------------------------------------------- header */
+
+body.mobile-page .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 54px;
+  padding: 7px 4px 7px;
+  margin: 0 -8px;
+  padding-left: 12px;
+  padding-right: 12px;
+  background: rgba(244, 234, 214, 0.96);
+  border-bottom: 2px dashed rgba(23, 21, 18, 0.28);
+}
+body.mobile-page .brand { gap: 9px; }
+body.mobile-page .brand-mark {
+  width: 40px;
+  height: 40px;
+  border-width: 2.5px;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+body.mobile-page .brand-mark svg { width: 29px; height: 29px; }
+body.mobile-page .brand-copy h1 { font-size: 19px; text-shadow: 1.5px 1.5px 0 rgba(255, 217, 61, 0.95); }
+body.mobile-page .brand-copy p { display: none; }
+body.mobile-page .top-status { gap: 6px; }
+body.mobile-page .top-status .badge { padding: 4px 8px; font-size: 10px; box-shadow: 2px 2px 0 var(--ink); }
+body.mobile-page .top-k { display: none; }
+
+/* --------------------------------------------------------------- cards */
+
+body.mobile-page .card {
+  padding: 11px;
+  border-width: 2px;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+body.mobile-page .card-heading { gap: 8px; margin-bottom: 9px; }
+body.mobile-page .card-heading h2 { font-size: 13.5px; }
+body.mobile-page .card-heading p { font-size: 10px; }
+body.mobile-page .step-index { width: 25px; height: 25px; font-size: 9.5px; }
+body.mobile-page .legend-card,
+body.mobile-page .privacy-note { display: none; }
+
+/* --------------------------------------------------------------- plot first */
+
+body.mobile-page .plot-card { padding: 9px; }
+body.mobile-page .plot-head {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 7px;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+}
+body.mobile-page .plot-title h2 { font-size: 14px; }
+body.mobile-page .plot-title p { font-size: 9.5px; }
+body.mobile-page .plot-actions { gap: 4px; }
+body.mobile-page .icon-btn {
+  width: 27px;
+  height: 27px;
+  border-width: 1.8px;
+  font-size: 15px;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+body.mobile-page .soft-btn {
+  height: 27px;
+  padding: 0 6px;
+  border-width: 1.8px;
+  font-size: 9px;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+body.mobile-page .plot-wrap {
+  height: clamp(310px, 44vh, 430px);
+  min-height: 300px;
+  border-width: 2.5px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+body.mobile-page .plot-foot { margin: 8px 0 1px; }
+body.mobile-page .plot-hint { font-size: 9.5px; }
+body.mobile-page .coords { font-size: 9.5px; }
+
+/* K control */
+
+body.mobile-page .k-panel {
+  margin-top: 8px;
+  padding: 9px 10px 8px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+body.mobile-page .k-head { gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+body.mobile-page .k-head label { font-size: 10.5px; }
+body.mobile-page .k-head input { width: 86px; font-size: 12px; padding: 4px 6px; }
+body.mobile-page .k-limit { margin-left: auto; font-size: 8.5px; }
+body.mobile-page .k-critical { padding: 4px 6px; font-size: 8.5px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+body.mobile-page .k-slider { height: 9px; margin: 7px 0 7px; }
+body.mobile-page .k-slider::-webkit-slider-thumb { width: 21px; height: 21px; }
+body.mobile-page .slider-labels { font-size: 8.5px; }
+
+/* --------------------------------------------------------------- input */
+
+body.mobile-page .input-panel { gap: 10px; }
+body.mobile-page .mode-switch {
+  margin-bottom: 10px;
+  padding: 3px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+body.mobile-page .mode-btn { padding: 6px 5px; font-size: 10.5px; }
+body.mobile-page .expr-field { border-width: 2px; box-shadow: 2px 2px 0 rgba(23, 21, 18, 0.16); }
+body.mobile-page .expr-prefix { padding: 0 7px; font-size: 9.5px; }
+body.mobile-page .expr-field input { padding: 10px 8px; font-size: 12px; }
+body.mobile-page .field-hint { display: none; }
+body.mobile-page .example-block { margin-top: 10px; }
+body.mobile-page .example-label { font-size: 8.5px; margin-bottom: 5px; }
+body.mobile-page .example-list { gap: 5px; }
+body.mobile-page .example-btn { padding: 4px 8px; font-size: 9.5px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+body.mobile-page .primary-btn { margin-top: 11px; padding: 10px; font-size: 12px; box-shadow: 3px 3px 0 var(--ink); }
+body.mobile-page .range-row input { padding: 7px 8px; font-size: 10.5px; }
+body.mobile-page .ghost-btn { padding: 6px 8px; font-size: 9.5px; }
+
+/* --------------------------------------------------------------- info */
+
+body.mobile-page .info-panel { display: flex; flex-direction: column; gap: 10px; }
+body.mobile-page .status-card { padding: 12px; }
+body.mobile-page .eyebrow { font-size: 8.5px; }
+body.mobile-page .current-k { margin: 0 0 7px; }
+body.mobile-page .current-k strong { font-size: 24px; }
+body.mobile-page .current-k span { font-size: 16px; }
+body.mobile-page .badge { padding: 4px 9px; font-size: 10.5px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+body.mobile-page .status-detail { margin-top: 7px; font-size: 9.5px; }
+body.mobile-page .card-title { margin-bottom: 8px; }
+body.mobile-page .card-title h2 { font-size: 13px; }
+body.mobile-page .pole-list { gap: 5px; }
+body.mobile-page .pole-row { padding: 5px 7px; border-width: 1.5px; }
+body.mobile-page .pole-value { font-size: 10.5px; }
+body.mobile-page .pole-index { width: 19px; font-size: 8.5px; }
+body.mobile-page .pole-tag { font-size: 7.5px; }
+body.mobile-page .dominant-pole { padding: 7px 8px; font-size: 10px; border-width: 1.5px; }
+body.mobile-page .metric-grid { gap: 5px; }
+body.mobile-page .metric { padding: 6px; border-width: 1.5px; }
+body.mobile-page .metric span { font-size: 8px; }
+body.mobile-page .metric strong { font-size: 10.5px; }
+body.mobile-page .dominant-note { font-size: 8.5px; }
+body.mobile-page .info-list { grid-template-columns: 66px minmax(0, 1fr); gap: 6px; }
+body.mobile-page .info-list dt { font-size: 8.5px; }
+body.mobile-page .info-list dd { font-size: 9px; padding-bottom: 4px; }
+body.mobile-page .info-list dd .k-jump { font-size: 8px; }
+
+/* --------------------------------------------------------------- bottom nav */
+
+.mobile-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  border-top: 2.5px solid var(--ink);
+  background: var(--paper-2);
+  box-shadow: 0 -4px 0 rgba(23, 21, 18, 0.12);
+}
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fffdf7;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+}
+.mobile-nav a span {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+}
+.mobile-nav a.is-active {
+  color: var(--paper-2);
+  background: var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--yellow);
+}
+
+@media (min-width: 560px) {
+  body.mobile-page .app { padding: 10px 14px 20px; }
+  body.mobile-page .plot-wrap { height: clamp(350px, 48vh, 480px); }
+  body.mobile-page .info-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.mobile-page .info-panel .status-card { grid-column: 1 / -1; }
+  body.mobile-page .mobile-nav { padding-left: 20px; padding-right: 20px; }
+}
+
+@media (max-width: 380px) {
+  body.mobile-page .plot-actions .soft-btn { padding: 0 4px; font-size: 8px; }
+  body.mobile-page .k-head input { width: 76px; }
+  body.mobile-page .k-limit { display: none; }
+}
+
+body.mobile-page .info-panel {
+  align-items: stretch;
+}
+body.mobile-page .topbar {
+  background: var(--paper);
+}
+body.mobile-page {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+body.mobile-page .view-switch {
+  display: flex;
+  width: 100%;
+  margin-bottom: 10px;
+}
+body.mobile-page .view-tab {
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 10px;
+}
+body.mobile-page .freq-wrap {
+  height: clamp(310px, 44vh, 430px);
+  min-height: 300px;
+  border-width: 2.5px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+body.mobile-page .freq-summary { gap: 5px; margin-top: 9px; }
+body.mobile-page .freq-chip { padding: 4px 6px; font-size: 8.5px; }
+body.mobile-page .freq-chip b { font-size: 10px; }

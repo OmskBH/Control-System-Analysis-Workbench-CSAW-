@@ -1,0 +1,45 @@
+﻿/*
+ * Used only while generating interface/ui.png.
+ * It blanks every live/dynamic region so the normal app can be rendered on top
+ * of the resulting static image.  The card frames, headings, labels, legend,
+ * header and paper texture remain in the image.
+ */
+body.template-mode .mode-switch,
+body.template-mode .example-block,
+body.template-mode .primary-btn,
+body.template-mode .range-row,
+body.template-mode #kmaxHint,
+body.template-mode .plot-actions,
+body.template-mode .plot-foot,
+body.template-mode .top-status,
+body.template-mode #exprInput,
+body.template-mode #numInput,
+body.template-mode #denInput,
+body.template-mode #kNumber,
+body.template-mode .k-limit,
+body.template-mode .k-critical,
+body.template-mode .k-slider,
+body.template-mode .slider-labels,
+body.template-mode #systemLine,
+body.template-mode #poleCount,
+body.template-mode #poleList,
+body.template-mode #dominantBox,
+body.template-mode #systemInfo,
+body.template-mode .current-k,
+body.template-mode .badge,
+body.template-mode .status-detail,
+body.template-mode #canvas,
+body.template-mode .loading-state,
+body.template-mode .empty-state {
+  visibility: hidden !important;
+}
+
+/* Fixed heights keep the static card frames aligned with the live overlay
+   even when the number of closed-loop poles changes. */
+body.template-mode .info-panel .card:nth-child(1) { height: 164px; }
+body.template-mode .info-panel .card:nth-child(2) { height: 320px; }
+body.template-mode .info-panel .card:nth-child(3) { height: 230px; }
+body.template-mode .info-panel .card:nth-child(4) { height: 335px; }
+
+body.template-mode .view-switch { display: none !important; }
+

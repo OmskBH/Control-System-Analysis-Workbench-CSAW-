@@ -1,0 +1,78 @@
+:root {
+  --paper: #f4ead6;
+  --ink: #171512;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--paper);
+}
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: "Comic Sans MS", "Segoe Print", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: radial-gradient(circle, rgba(23, 21, 18, 0.13) 1.15px, transparent 1.3px);
+  background-size: 17px 17px;
+}
+
+.skin-viewport {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: block;
+  overflow: visible;
+}
+
+.skin-stage {
+  position: absolute;
+  width: 1660px;
+  height: 1220px;
+  flex: none;
+  transform-origin: top left;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink);
+  overflow: hidden;
+}
+
+.skin-image,
+.skin-app {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.skin-image {
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.skin-app {
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.skin-stage.is-ready .skin-app {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-app { transition: none; }
+}
+
+
+

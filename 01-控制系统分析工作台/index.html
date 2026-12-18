@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>控制系统分析工作台 · Control Systems Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="presentation">
+            <path d="M8 34c8 0 8-20 16-20s8 20 16 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="1" opacity=".35"/>
+            <circle cx="8" cy="34" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="40" cy="34" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M22 12l4 4M26 12l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>控制系统分析工作台</h1>
+          <p>Control Systems Studio · 根轨迹 / 伯德图 / 奈氏图</p>
+        </div>
+      </div>
+      <div class="top-status">
+        <div class="top-k">
+          <span>当前增益</span>
+          <strong>K = <b id="topK">0</b></strong>
+          <em id="topCritical">临界 Kc = —</em>
+        </div>
+        <span id="topBadge" class="badge marginal" aria-live="polite">临界稳定</span>
+      </div>
+    </header>
+
+    <aside class="panel input-panel">
+      <section class="card">
+        <div class="card-heading">
+          <span class="step-index">01</span>
+          <div>
+            <h2>输入开环传递函数</h2>
+            <p>连续时间系统 G(s)，分母最高 6 阶</p>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="输入方式">
+          <button type="button" class="mode-btn is-active" data-mode="expr" role="tab" aria-selected="true">表达式</button>
+          <button type="button" class="mode-btn" data-mode="coeff" role="tab" aria-selected="false">分子 / 分母系数</button>
+        </div>
+
+        <form id="inputForm" novalidate>
+          <div id="exprPane">
+            <label class="field-label" for="exprInput">G(s)</label>
+            <div class="expr-field">
+              <span class="expr-prefix">G(s) =</span>
+              <input id="exprInput" name="expression" type="text" spellcheck="false" autocomplete="off"
+                     value="1/(s*(s+1))" aria-describedby="exprHint">
+            </div>
+            <p id="exprHint" class="field-hint">变量固定为 <code>s</code>；支持 <code>+ - * / ^</code>、括号和隐式乘法，例如 <code>s(s+1)</code>。</p>
+          </div>
+
+          <div id="coeffPane" hidden>
+            <div class="coeff-grid">
+              <label for="numInput">分子系数 N(s)</label>
+              <input id="numInput" name="numerator" type="text" spellcheck="false" autocomplete="off" value="[1]" placeholder="[1]">
+              <label for="denInput">分母系数 D(s)</label>
+              <input id="denInput" name="denominator" type="text" spellcheck="false" autocomplete="off" value="[1, 3, 2, 0]" placeholder="[1, 3, 2, 0]">
+            </div>
+            <p class="field-hint">按 <strong>降幂</strong> 输入，例如 <code>[1, 3, 2, 0]</code> 表示 <code>s^3 + 3s^2 + 2s</code>。</p>
+          </div>
+
+          <div class="example-block">
+            <span class="example-label">快速示例</span>
+            <div class="example-list">
+              <button type="button" class="example-btn" data-mode="expr" data-expr="1/(s*(s+1))" data-k="0">二阶</button>
+              <button type="button" class="example-btn" data-mode="expr" data-expr="1/(s*(s+1)*(s+2))" data-k="6.2">三阶 · 跨虚轴</button>
+              <button type="button" class="example-btn" data-mode="expr" data-expr="(s+2)/(s^2+2*s+5)" data-k="1">复极点 + 零点</button>
+              <button type="button" class="example-btn" data-mode="coeff" data-num="[1]" data-den="[1, 3, 2, 0]" data-k="0.2">系数输入</button>
+            </div>
+          </div>
+
+          <div id="errorBox" class="error-box" role="alert" aria-live="polite" hidden></div>
+
+          <button id="applyBtn" class="primary-btn" type="submit">
+            <span class="btn-spark" aria-hidden="true">↗</span>
+            <span class="btn-label">绘制根轨迹</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card compact-card">
+        <div class="card-heading">
+          <span class="step-index">02</span>
+          <div>
+            <h2>K 扫描范围</h2>
+            <p>留空时自动选择一段合适的范围</p>
+          </div>
+        </div>
+        <div class="range-row">
+          <label for="kmaxInput">K 上限</label>
+          <input id="kmaxInput" type="number" inputmode="decimal" min="0.000001" step="any" placeholder="自动">
+          <button id="rangeApplyBtn" type="button" class="ghost-btn">重绘</button>
+        </div>
+        <p id="kmaxHint" class="field-hint">当前：自动</p>
+      </section>
+
+      <section class="card legend-card">
+        <div class="card-heading plain">
+          <div>
+            <h2>图例</h2>
+            <p>根轨迹的几何元素</p>
+          </div>
+        </div>
+        <div class="legend-grid">
+          <span><i class="key key-pole">×</i>开环极点</span>
+          <span><i class="key key-zero"></i>开环零点</span>
+          <span><i class="key key-branch"></i>根轨迹分支</span>
+          <span><i class="key key-asymptote"></i>渐近线</span>
+          <span><i class="key key-real"></i>实轴根轨迹</span>
+          <span><i class="key key-break">◆</i>分离 / 会合点</span>
+          <span><i class="key key-cross">◎</i>虚轴交点</span>
+          <span><i class="key key-current"></i>当前闭环极点</span>
+        </div>
+      </section>
+
+      <p class="privacy-note">纯前端计算 · 无外部依赖 · 数据不会离开浏览器</p>
+    </aside>
+
+    <main class="main-panel">
+      <section class="card plot-card">
+        <div class="plot-head">
+          <div class="plot-title">
+            <h2 id="plotTitle">s 平面根轨迹</h2>
+            <p id="systemLine">G(s) = 1 / (s^2 + s)</p>
+          </div>
+          <div class="plot-actions" aria-label="视图操作">
+            <button type="button" class="icon-btn" id="zoomInBtn" title="放大" aria-label="放大">+</button>
+            <button type="button" class="icon-btn" id="zoomOutBtn" title="缩小" aria-label="缩小">−</button>
+            <button type="button" class="soft-btn" id="resetViewBtn" title="复位视图">复位</button>
+            <button type="button" class="soft-btn" id="exportBtn" title="导出 PNG">PNG</button>
+          </div>
+        </div>
+
+        <div class="view-switch" role="tablist" aria-label="绘图类型">
+          <button type="button" class="view-tab is-active" data-view="root" role="tab" aria-selected="true">根轨迹</button>
+          <button type="button" class="view-tab" data-view="bode" role="tab" aria-selected="false">伯德图</button>
+          <button type="button" class="view-tab" data-view="nyquist" role="tab" aria-selected="false">奈氏图</button>
+        </div>
+
+        <div id="rootView" class="view-pane">
+        <div id="plotWrap" class="plot-wrap">
+          <canvas id="canvas" role="img" aria-label="根轨迹图"></canvas>
+          <div id="emptyState" class="empty-state" hidden>
+            <span class="empty-icon">∿</span>
+            <strong>输入 G(s) 后开始绘制</strong>
+            <span>支持表达式和分子/分母系数两种方式</span>
+          </div>
+          <div id="loadingState" class="loading-state" hidden>
+            <span class="loading-ring" aria-hidden="true"></span>
+            <span>正在计算根轨迹…</span>
+          </div>
+        </div>
+
+        <div class="plot-foot">
+          <p id="plotHint" class="plot-hint">滚轮缩放 · 拖动平移 · Shift + 拖动框选 · 双击复位 · 点击轨迹选取 K</p>
+          <p id="coords" class="coords" aria-live="off">Re — &nbsp; Im —</p>
+        </div>
+
+        <div class="k-panel">
+          <div class="k-head">
+            <label for="kNumber">增益 <span>K</span></label>
+            <input id="kNumber" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="当前增益 K">
+            <span class="k-limit">范围 0 – <b id="kMaxLabel">5</b></span>
+            <button id="criticalKJump" class="k-critical" type="button" title="跳转到临界稳定 K" disabled>Kc —</button>
+          </div>
+          <input id="kSlider" class="k-slider" type="range" min="0" max="10000" step="1" value="0" aria-label="拖动选择增益 K">
+          <div class="slider-labels">
+            <span>K = 0</span>
+            <span class="slider-mode">对数滑块</span>
+            <span>K = <b id="sliderMaxLabel">5</b></span>
+          </div>
+        </div>
+        </div>
+
+        <div id="bodeView" class="view-pane" hidden>
+          <div id="bodeWrap" class="freq-wrap">
+            <canvas id="bodeCanvas" role="img" aria-label="伯德图"></canvas>
+          </div>
+          <div class="plot-foot">
+            <p id="bodeHint" class="plot-hint">渐近幅频折线 · 精确相位 · 开环 G(jω)，不含 K</p>
+            <p id="bodeCoords" class="coords" aria-live="off">ω —</p>
+          </div>
+          <div id="bodeSummary" class="freq-summary"></div>
+          <div id="bodeLegend" class="freq-legend">
+            <span><i class="fkey fkey-asym"></i>渐近幅频（折线）</span>
+            <span><i class="fkey fkey-exact"></i>精确幅频</span>
+            <span><i class="fkey fkey-corner"></i>转折频率</span>
+            <span><i class="fkey fkey-phase"></i>精确相位</span>
+            <span><i class="fkey fkey-cross"></i>穿越频率</span>
+          </div>
+        </div>
+
+        <div id="nyquistView" class="view-pane" hidden>
+          <div id="nyquistWrap" class="freq-wrap">
+            <canvas id="nyquistCanvas" role="img" aria-label="奈氏图"></canvas>
+          </div>
+          <div class="plot-foot">
+            <p id="nyquistHint" class="plot-hint">实线 ω: 0 → ∞ · 虚线 ω: 0 → −∞ · 开环 G(jω)，不含 K</p>
+            <p id="nyquistCoords" class="coords" aria-live="off">Re — &nbsp; Im —</p>
+          </div>
+          <div id="nyquistSummary" class="freq-summary"></div>
+          <div id="nyquistLegend" class="freq-legend">
+            <span><i class="fkey fkey-plus"></i>正频率 ω: 0 → ∞</span>
+            <span><i class="fkey fkey-minus"></i>负频率镜像</span>
+            <span><i class="fkey fkey-critical"></i>临界点 (-1, 0)</span>
+            <span><i class="fkey fkey-unit"></i>单位圆</span>
+            <span><i class="fkey fkey-arrow"></i>ω 增大方向</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="panel info-panel">
+      <section class="card status-card">
+        <span class="eyebrow">当前工作点</span>
+        <div class="current-k"><span>K</span><strong id="infoK">0</strong></div>
+        <div id="stabilityBadge" class="badge marginal" aria-live="polite">临界稳定</div>
+        <p id="stabilityDetail" class="status-detail">存在位于虚轴上的闭环极点</p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>闭环极点</h2>
+          <span id="poleCount" class="count-chip">2</span>
+        </div>
+        <ol id="poleList" class="pole-list"></ol>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>主导极点 / 二阶指标</h2>
+        </div>
+        <div id="dominantBox" class="dominant-box"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>系统信息</h2>
+        </div>
+        <dl id="systemInfo" class="info-list"></dl>
+      </section>
+    </aside>
+  </div>
+
+  <script src="rootlocus-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
